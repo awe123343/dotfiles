@@ -11,3 +11,7 @@
 # typeset -U keeps PATH deduped across nested shells.
 typeset -U path PATH
 path=(/opt/homebrew/bin /opt/homebrew/sbin $path)
+
+if [[ ! -S $SSH_AUTH_SOCK && -r ~/.keychain/$HOST-sh ]]; then
+  source ~/.keychain/$HOST-sh
+fi
