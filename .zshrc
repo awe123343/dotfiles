@@ -180,11 +180,6 @@ fi
 
 export PATH=/Applications/Ghostty.app/Contents/MacOS:$PATH
 export PATH="/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS:$PATH"
-export PATH=/Applications/IntelliJ\ IDEA.app/Contents/MacOS:$PATH
-# Added by Antigravity
-export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
-# Added by Toolbox App
-export PATH="$PATH:$HOME/Library/Application Support/JetBrains/Toolbox/scripts"
 
 # Java
 export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-25.jdk/Contents/Home
