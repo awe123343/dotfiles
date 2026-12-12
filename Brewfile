@@ -73,8 +73,6 @@ brew "kubectx"
 brew "kubernetes-cli"
 # Template-free customization of Kubernetes YAML manifests
 brew "kustomize"
-# Simple terminal UI for git commands
-brew "lazygit"
 # Sophisticated file transfer program
 brew "lftp"
 # Linux virtual machines
