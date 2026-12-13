@@ -7,7 +7,12 @@ export GOPATH="$DEV_DIR/go"
 export GOBIN="$GOPATH/bin"
 
 export JAVA_HOME=${JAVA_HOME:-$HOME/.local/share/mise/installs/java/zulu-25}
-export PNPM_HOME="$HOME/Library/pnpm"
+if [[ $OSTYPE == darwin* ]]; then
+  export PNPM_HOME="$HOME/Library/pnpm"
+else
+  [[ -x $JAVA_HOME/bin/java ]] || export JAVA_HOME=/usr/lib/jvm/zulu25
+  export PNPM_HOME="$HOME/.local/share/pnpm"
+fi
 
 if [[ ! -S $SSH_AUTH_SOCK && -r ~/.keychain/$HOST-sh ]]; then
   source ~/.keychain/$HOST-sh
