@@ -166,8 +166,6 @@ export FZF_ALT_C_OPTS=" \
 # fzf keybindings and completion (deferred)
 zsh-defer _zcache fzf --zsh
 
-(( $+commands[mise] )) && zsh-defer -c 'eval "$(mise activate zsh)"'
-
 # fnm (env deferred, completions cached)
 function _setup_fnm() {
   # Completions: source cache, regenerate in background
@@ -240,11 +238,6 @@ POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS=(pyenv command_execution_time time)
 
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=10'
 
-# gcloud completion (deferred - slow)
-if [ -f "$DEV_DIR/google-cloud-sdk/completion.zsh.inc" ]; then
-  zsh-defer . "$DEV_DIR/google-cloud-sdk/completion.zsh.inc"
-fi
-
 function jdk() {
   version=$1
   export JAVA_HOME=$(/usr/libexec/java_home -v"$version");
@@ -261,6 +254,17 @@ function y() {
 
 # OrbStack (deferred)
 zsh-defer source ~/.orbstack/shell/init.zsh 2>/dev/null || :
+
+# Activate last so earlier deferred tasks don't trigger mise's precmd hook.
+if (( $+commands[mise] )); then
+  function _setup_mise() {
+    eval "$(mise activate zsh)"
+    if [[ -n $CLOUDSDK_ROOT_DIR && -r $CLOUDSDK_ROOT_DIR/completion.zsh.inc ]]; then
+      source "$CLOUDSDK_ROOT_DIR/completion.zsh.inc"
+    fi
+  }
+  zsh-defer +m _setup_mise
+fi
 
 # ============================================================================
 # Key Bindings

@@ -8,8 +8,6 @@ typeset -U path PATH
     "$PNPM_HOME/bin"
     "$GOBIN"
     "$HOME/.krew/bin"(N-/)
-    "$DEV_DIR/google-cloud-sdk/bin"(N-/)
-    "$DEV_DIR/flutter/bin"(N-/)
   )
 
   # Respect an inherited fnm selection before falling back to the shim.
