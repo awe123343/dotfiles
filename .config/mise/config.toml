@@ -1,0 +1,13 @@
+[tools]
+aws-cli = "latest"
+dotnet = ["11", "10", "8"]
+flutter = "3.24.5"
+gcloud = "latest"
+"github:Azure/azclips" = { version = "latest", filter_bins = "az" }
+java = "zulu-25"
+node = "lts"
+ruby = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node"]
+prune.exclude = ["java", "node"]

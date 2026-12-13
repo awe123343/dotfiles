@@ -20,7 +20,12 @@ bindkey -e
 
 # Homebrew (must be before zim init for plugins to find commands)
 if [[ -f /opt/homebrew/bin/brew ]]; then
-  eval "$(/opt/homebrew/bin/brew shellenv)"
+  # Keep the toolchain order from .zshenv when shellenv prepends Homebrew.
+  () {
+    local saved_path=$PATH
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+    PATH=$saved_path
+  }
 fi
 
 # Download zimfw plugin manager if missing.
@@ -131,12 +136,6 @@ unsetopt HIST_REDUCE_BLANKS
 # Environment Variables
 # ============================================================================
 
-export DEV_DIR="$HOME/Dev"
-
-# export DOTNET_ROOT=$HOME/.dotnet
-export DOTNET_ROOT=/usr/local/share/dotnet
-export PATH=$PATH:$DOTNET_ROOT:$HOME/.dotnet/tools/:$DOTNET_ROOT/tools
-
 export LANG="en_US.UTF-8"
 export KUBE_EDITOR="nvim"
 export EDITOR="nvim" # Used by oh-my-tmux
@@ -167,68 +166,11 @@ export FZF_ALT_C_OPTS=" \
 # fzf keybindings and completion (deferred)
 zsh-defer _zcache fzf --zsh
 
-# Ruby
-if [ -d "/opt/homebrew/opt/ruby/bin" ]; then
-  export PATH=/opt/homebrew/opt/ruby/bin:$PATH
-  # Gem bin dir without exec'ing gem: $GEM_HOME, else Homebrew Ruby's ABI dir.
-  # Known limit: ignores gemrc `gemhome`; :a doesn't resolve symlinks before
-  # collapsing "..", unlike RubyGems.
-  () { path=(${${GEM_HOME:-/opt/homebrew/lib/ruby/gems/$1}:a}/bin $path) } /opt/homebrew/opt/ruby/lib/ruby/[0-9]*(N[-1]:t)
-  export LDFLAGS="-L/opt/homebrew/opt/ruby/lib"
-  export CPPFLAGS="-I/opt/homebrew/opt/ruby/include"
-fi
-
-export PATH=/Applications/Ghostty.app/Contents/MacOS:$PATH
-export PATH="/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS:$PATH"
-
-# Java
-export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-25.jdk/Contents/Home
-export PATH=$JAVA_HOME/bin:$PATH
-
-export PATH="$PATH:$HOME/Library/Application Support/Coursier/bin"
-
-# Go
-export GOPATH="$DEV_DIR/go"
-export GOBIN="$GOPATH/bin"
-export PATH="$GOPATH/bin:$PATH"
-
-# pnpm
-export PNPM_HOME="$HOME/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME/bin:"*) ;;
-  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
-esac
-# pnpm end
-
-# flutter
-export PATH="$DEV_DIR/flutter/bin:$PATH"
-
-
-# Rust/Cargo
-. "$HOME/.cargo/env"
-
-# uv
-. "$HOME/.local/bin/env"
-
-# fnm (env deferred, completions cached)
-function _setup_fnm() {
-  # Completions: source cache, regenerate in background
-  [[ -f "$ZSH_COMPLETIONS_CACHE/_fnm" ]] && source "$ZSH_COMPLETIONS_CACHE/_fnm"
-  _zcache_refresh "$ZSH_COMPLETIONS_CACHE/_fnm" command fnm completions --shell zsh
-  # Env: must eval each time (node version can change)
-  # Known limit: this execs fnm in every shell (it creates a per-shell
-  # multishell link and applies the cwd's version file), so a cold Gatekeeper
-  # verdict for fnm still blocks input once after a reboot or fnm upgrade.
-  eval "$(fnm env --use-on-cd --version-file-strategy recursive --shell zsh)"
-  # fnm never removes its per-shell multishell links (unmerged upstream fixes:
-  # Schniz/fnm#865, #1480). They pile up but are harmless; clear old ones by
-  # hand when needed (a shell open longer than that loses node until `fnm use`):
-  #   fd -t l --changed-before 7d . ~/.local/state/fnm_multishells -X rm
-}
-(( $+commands[fnm] )) && zsh-defer _setup_fnm
-
 # zoxide (deferred)
 zsh-defer _zcache zoxide init zsh
+
+# pnpm and pn completions (deferred)
+zsh-defer _zcache pnpm completion zsh
 
 # uv/uvx (completions cached, regenerate in background)
 function _setup_uv() {
@@ -282,21 +224,6 @@ POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS=(pyenv command_execution_time time)
 
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=10'
 
-# Google Cloud SDK
-if [ -f "$DEV_DIR/google-cloud-sdk/path.zsh.inc" ]; then
-  . "$DEV_DIR/google-cloud-sdk/path.zsh.inc"
-fi
-# gcloud completion (deferred - slow)
-if [ -f "$DEV_DIR/google-cloud-sdk/completion.zsh.inc" ]; then
-  zsh-defer . "$DEV_DIR/google-cloud-sdk/completion.zsh.inc"
-fi
-
-function jdk() {
-  version=$1
-  export JAVA_HOME=$(/usr/libexec/java_home -v"$version");
-  export PATH=$JAVA_HOME/bin:$PATH
-}
-
 function y() {
   local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
   yazi "$@" --cwd-file="$tmp"
@@ -307,6 +234,15 @@ function y() {
 
 # OrbStack (deferred)
 zsh-defer source ~/.orbstack/shell/init.zsh 2>/dev/null || :
+
+# Activate last so earlier deferred tasks don't trigger mise's precmd hook.
+if (( $+commands[mise] )); then
+  function _setup_mise() {
+    eval "$(mise activate zsh)"
+    source "${ZDOTDIR:-$HOME}/.zsh-completions"
+  }
+  zsh-defer +m _setup_mise
+fi
 
 # ============================================================================
 # Key Bindings

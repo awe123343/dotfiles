@@ -1,17 +1,19 @@
-# ~/.zshenv
-# This file is sourced for ALL shells (interactive, non-interactive, login, non-login)
-# Keep it minimal! Heavy initialization should go in ~/.zshrc
-#
-# Note: Environment variables for scripts/cronjobs should be set in the script itself
-# or via launchd EnvironmentVariables, not here.
+# Set DEV_DIR locally before loading the optional work environment.
+export DEV_DIR="$HOME/Dev"
+[[ -r ~/.zshrc.work ]] && source ~/.zshrc.work
 
-# Homebrew PATH must live here, not ~/.zshrc: `ssh host 'cmd'` runs a
-# non-interactive, non-login shell that reads only /etc/zshenv and this file.
-# Without it, mosh fails at startup because it invokes bare `mosh-server`.
-# typeset -U keeps PATH deduped across nested shells.
-typeset -U path PATH
-path=(/opt/homebrew/bin /opt/homebrew/sbin $path)
+export DOTNET_ROOT="$HOME/.local/share/mise/dotnet-root"
+export GOPATH="$DEV_DIR/go"
+export GOBIN="$GOPATH/bin"
+
+export JAVA_HOME=${JAVA_HOME:-$HOME/.local/share/mise/installs/java/zulu-25}
+export PNPM_HOME="$HOME/Library/pnpm"
 
 if [[ ! -S $SSH_AUTH_SOCK && -r ~/.keychain/$HOST-sh ]]; then
   source ~/.keychain/$HOST-sh
+fi
+
+# Login shells load .zpath from .zprofile, after path_helper on macOS.
+if [[ ! -o login ]]; then
+  source "${ZDOTDIR:-$HOME}/.zpath"
 fi

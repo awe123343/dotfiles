@@ -3,10 +3,6 @@ tap "coursier/formulas", trusted: true
 tap "rjyo/moshi"
 # Download with resuming and segmented downloading
 brew "aria2"
-# General-purpose data compression with high compression ratio
-brew "xz"
-# Official Amazon AWS command-line interface
-brew "awscli"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Yet another cross-platform graphical process/system monitor
@@ -21,6 +17,8 @@ brew "codesnap"
 brew "container"
 # GNU File, Shell, and Text utilities
 brew "coreutils"
+# General-purpose data compression with high compression ratio
+brew "xz"
 # Docker CLI plugin for extended build capabilities with BuildKit
 brew "docker-buildx"
 # More intuitive version of du in rust
@@ -37,8 +35,6 @@ brew "fastfetch"
 brew "fd"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
-# Fast and simple Node.js version manager
-brew "fnm"
 # Command-line fuzzy finder written in Go
 brew "fzf"
 # GitHub command-line tool
@@ -61,12 +57,12 @@ brew "hyperfine"
 brew "imagemagick"
 # Update of iperf: measures TCP, UDP, and SCTP bandwidth
 brew "iperf3"
-# Java language specific implementation of the Language Server Protocol
-brew "jdtls"
 # Git-compatible distributed version control system
 brew "jj"
 # Domain specific configuration language for defining JSON data
 brew "jsonnet"
+# User-friendly front-end to ssh-agent(1)
+brew "keychain"
 # Tool that can switch between kubectl contexts easily and create aliases
 brew "kubectx"
 # Kubernetes command-line interface
@@ -87,6 +83,8 @@ brew "make"
 brew "mas"
 # Java-based project management
 brew "maven"
+# Polyglot runtime manager (asdf rust clone)
+brew "mise"
 # Protocol buffers (Google's data interchange format)
 brew "protobuf"
 # Remote terminal application
@@ -109,12 +107,10 @@ brew "qemu"
 brew "resvg"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
-# CLI proxy to minimize LLM token consumption
-brew "rtk"
-# Powerful, clean, object-oriented scripting language
-brew "ruby"
 # Cross-platform network monitoring terminal UI with deep packet inspection
 brew "rustnet"
+# Build tool for Scala projects
+brew "sbt"
 # 7-Zip is a file archiver with a high compression ratio
 brew "sevenzip"
 # Tail multiple Kubernetes pods & their containers
@@ -143,6 +139,12 @@ brew "bufbuild/buf/buf", trusted: true
 brew "coursier/formulas/coursier", args: ["without-shell-completions"], trusted: true
 # Portable daemon + CLI that bridges AI coding agents to the Moshi mobile app
 brew "rjyo/moshi/moshi-hook", trusted: true
+# Agent orchestration platform
+cask "antigravity"
+# Terminal interface for Antigravity agents
+cask "antigravity-cli"
+# AI Coding Agent IDE
+cask "antigravity-ide"
 # Application uninstaller
 cask "appcleaner"
 # Tool to customise input devices and automate computer systems
@@ -154,74 +156,143 @@ cask "codexbar"
 cask "container"
 # App to build and share containerised applications and microservices
 cask "docker-desktop"
+# 0xProto patched with Nerd Fonts developer icons
 cask "font-0xproto-nerd-font"
+# IBM 3270 patched with Nerd Fonts developer icons
 cask "font-3270-nerd-font"
+# Agave patched with Nerd Fonts developer icons
 cask "font-agave-nerd-font"
+# Anonymous Pro patched with Nerd Fonts developer icons
 cask "font-anonymice-nerd-font"
+# Arimo patched with Nerd Fonts developer icons
 cask "font-arimo-nerd-font"
+# Aurulent Sans Mono patched with Nerd Fonts developer icons
 cask "font-aurulent-sans-mono-nerd-font"
+# BigBlue Terminal patched with Nerd Fonts developer icons
 cask "font-bigblue-terminal-nerd-font"
+# Bitstream Vera Sans Mono patched with Nerd Fonts developer icons
 cask "font-bitstream-vera-sans-mono-nerd-font"
+# IBM Plex Mono patched with Nerd Fonts developer icons
 cask "font-blex-mono-nerd-font"
+# Cascadia Code patched with Nerd Fonts developer icons
 cask "font-caskaydia-cove-nerd-font"
+# Cascadia Mono patched with Nerd Fonts developer icons
 cask "font-caskaydia-mono-nerd-font"
+# Code New Roman patched with Nerd Fonts developer icons
 cask "font-code-new-roman-nerd-font"
+# Comic Shanns Mono patched with Nerd Fonts developer icons
 cask "font-comic-shanns-mono-nerd-font"
+# Commit Mono patched with Nerd Fonts developer icons
 cask "font-commit-mono-nerd-font"
+# Cousine patched with Nerd Fonts developer icons
 cask "font-cousine-nerd-font"
+# D2Coding patched with Nerd Fonts developer icons
 cask "font-d2coding-nerd-font"
+# DaddyTimeMono patched with Nerd Fonts developer icons
 cask "font-daddy-time-mono-nerd-font"
+# DejaVu Sans Mono patched with Nerd Fonts developer icons
 cask "font-dejavu-sans-mono-nerd-font"
+# Droid Sans Mono patched with Nerd Fonts developer icons
 cask "font-droid-sans-mono-nerd-font"
+# Envy Code R patched with Nerd Fonts developer icons
 cask "font-envy-code-r-nerd-font"
+# Fantasque Sans Mono patched with Nerd Fonts developer icons
 cask "font-fantasque-sans-mono-nerd-font"
+# Fira Code patched with Nerd Fonts developer icons
 cask "font-fira-code-nerd-font"
+# Fira patched with Nerd Fonts developer icons
 cask "font-fira-mono-nerd-font"
+# Geist Mono patched with Nerd Fonts developer icons
 cask "font-geist-mono-nerd-font"
+# Go Mono patched with Nerd Fonts developer icons
 cask "font-go-mono-nerd-font"
+# Gohu patched with Nerd Fonts developer icons
 cask "font-gohufont-nerd-font"
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# Hasklig patched with Nerd Fonts developer icons
 cask "font-hasklug-nerd-font"
+# Heavy Data patched with Nerd Fonts developer icons
 cask "font-heavy-data-nerd-font"
+# Hermit patched with Nerd Fonts developer icons
 cask "font-hurmit-nerd-font"
+# Writing typeface from iA Writer patched with Nerd Fonts developer icons
 cask "font-im-writing-nerd-font"
+# InconsolataGo patched with Nerd Fonts developer icons
 cask "font-inconsolata-go-nerd-font"
+# Inconsolata LGC patched with Nerd Fonts developer icons
 cask "font-inconsolata-lgc-nerd-font"
+# Inconsolata patched with Nerd Fonts developer icons
 cask "font-inconsolata-nerd-font"
+# Intel One Mono patched with Nerd Fonts developer icons
 cask "font-intone-mono-nerd-font"
+# Iosevka patched with Nerd Fonts developer icons
 cask "font-iosevka-nerd-font"
+# Iosevka Term patched with Nerd Fonts developer icons
 cask "font-iosevka-term-nerd-font"
+# Iosevka Term Slab patched with Nerd Fonts developer icons
 cask "font-iosevka-term-slab-nerd-font"
+# Monospaced coding face with a tall lowercase and programming ligatures
 cask "font-jetbrains-mono"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
+# Lekton patched with Nerd Fonts developer icons
 cask "font-lekton-nerd-font"
+# Liberation Mono patched with Nerd Fonts developer icons
 cask "font-liberation-nerd-font"
+# Lilex patched with Nerd Fonts developer icons
 cask "font-lilex-nerd-font"
+# MPlus patched with Nerd Fonts developer icons
 cask "font-m+-nerd-font"
+# MartianMono patched with Nerd Fonts developer icons
 cask "font-martian-mono-nerd-font"
+# Meslo LG patched with Nerd Fonts developer icons
 cask "font-meslo-lg-nerd-font"
+# Monaspace patched with Nerd Fonts developer icons
 cask "font-monaspice-nerd-font"
+# Minecraft-inspired programming font with Nerd Fonts icons
 cask "font-monocraft-nerd-font"
+# Monofur patched with Nerd Fonts developer icons
 cask "font-monofur-nerd-font"
+# Monoid patched with Nerd Fonts developer icons
 cask "font-monoid-nerd-font"
+# Mononoki patched with Nerd Fonts developer icons
 cask "font-mononoki-nerd-font"
+# Noto patched with Nerd Fonts developer icons
 cask "font-noto-nerd-font"
+# OpenDyslexic patched with Nerd Fonts developer icons
 cask "font-opendyslexic-nerd-font"
+# Overpass patched with Nerd Fonts developer icons
 cask "font-overpass-nerd-font"
+# ProFont patched with Nerd Fonts developer icons
 cask "font-profont-nerd-font"
+# ProggyCleanTT patched with Nerd Fonts developer icons
 cask "font-proggy-clean-tt-nerd-font"
+# Recursive Mono patched with Nerd Fonts developer icons
 cask "font-recursive-mono-nerd-font"
+# Roboto Mono patched with Nerd Fonts developer icons
 cask "font-roboto-mono-nerd-font"
+# Source Code Pro patched with Nerd Fonts developer icons
 cask "font-sauce-code-pro-nerd-font"
+# Share Tech Mono patched with Nerd Fonts developer icons
 cask "font-shure-tech-mono-nerd-font"
+# Space Mono patched with Nerd Fonts developer icons
 cask "font-space-mono-nerd-font"
+# Icon-only font providing Nerd Fonts symbols for terminal fallback
 cask "font-symbols-only-nerd-font"
+# Terminus patched with Nerd Fonts developer icons
 cask "font-terminess-ttf-nerd-font"
+# Tinos patched with Nerd Fonts developer icons
 cask "font-tinos-nerd-font"
+# Ubuntu Mono patched with Nerd Fonts developer icons
 cask "font-ubuntu-mono-nerd-font"
+# Ubuntu patched with Nerd Fonts developer icons
 cask "font-ubuntu-nerd-font"
+# Ubuntu Sans patched with Nerd Fonts developer icons
 cask "font-ubuntu-sans-nerd-font"
+# Victor Mono patched with Nerd Fonts developer icons
 cask "font-victor-mono-nerd-font"
+# Zed Mono patched with Nerd Fonts developer icons
 cask "font-zed-mono-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
@@ -257,20 +328,14 @@ cask "sonarqube-cli"
 cask "swish"
 # File transfer application
 cask "transmit"
+# AI voice dictation that turns speech into polished text
+cask "typeless"
+# Text input app from WeChat team for Chinese users
+cask "wetype"
 # GPU-accelerated cross-platform terminal emulator and multiplexer
 cask "wezterm"
 # Gecko based web browser
 cask "zen"
-# OpenJDK distribution from Azul
-cask "zulu@11"
-# OpenJDK distribution from Azul
-cask "zulu@17"
-# OpenJDK distribution from Azul
-cask "zulu@21"
-# OpenJDK distribution from Azul
-cask "zulu@25"
-# OpenJDK distribution from Azul
-cask "zulu@8"
 mas "AdGuard for Safari", id: 1440147259
 mas "Evernote", id: 406056744
 mas "Goodnotes", id: 1444383602
@@ -392,4 +457,3 @@ uv "black"
 uv "prek"
 uv "ruff"
 uv "ty"
-npm "corepack"

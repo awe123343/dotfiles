@@ -1,0 +1,24 @@
+typeset -U path PATH
+
+() {
+  local -a dirs=(
+    "$HOME/.local/bin"
+    "$HOME/.cargo/bin"
+    "$JAVA_HOME/bin"(N-/)
+    "$PNPM_HOME/bin"
+    "$GOBIN"
+    "$HOME/.krew/bin"(N-/)
+    "$HOME/.local/share/mise/shims"(N-/)
+  )
+
+  dirs+=(
+    "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS"
+    /Applications/Ghostty.app/Contents/MacOS
+  )
+  dirs+=(/opt/homebrew/bin /opt/homebrew/sbin "$HOME/Library/Application Support/Coursier/bin")
+
+  path=(
+    "${dirs[@]}" "${path[@]}"
+    "$HOME/.dotnet/tools"
+  )
+}
