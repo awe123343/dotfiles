@@ -1,0 +1,10 @@
+if [[ -n $CLOUDSDK_ROOT_DIR && -r $CLOUDSDK_ROOT_DIR/completion.zsh.inc ]]; then
+  source "$CLOUDSDK_ROOT_DIR/completion.zsh.inc"
+fi
+
+if (( $+commands[aws_completer] )); then
+  if (( ! $+functions[complete] )); then
+    autoload -Uz bashcompinit && bashcompinit
+  fi
+  complete -C aws_completer aws
+fi

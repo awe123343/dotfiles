@@ -5,8 +5,6 @@ tap "rjyo/moshi"
 brew "aria2"
 # General-purpose data compression with high compression ratio
 brew "xz"
-# Official Amazon AWS command-line interface
-brew "awscli"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Yet another cross-platform graphical process/system monitor

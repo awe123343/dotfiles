@@ -236,9 +236,7 @@ zsh-defer source ~/.orbstack/shell/init.zsh 2>/dev/null || :
 if (( $+commands[mise] )); then
   function _setup_mise() {
     eval "$(mise activate zsh)"
-    if [[ -n $CLOUDSDK_ROOT_DIR && -r $CLOUDSDK_ROOT_DIR/completion.zsh.inc ]]; then
-      source "$CLOUDSDK_ROOT_DIR/completion.zsh.inc"
-    fi
+    source "${ZDOTDIR:-$HOME}/.zsh-completions"
   }
   zsh-defer +m _setup_mise
 fi
