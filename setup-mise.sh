@@ -1,5 +1,5 @@
-#!/bin/sh
-set -eu
+#!/usr/bin/env bash
+set -euxo pipefail
 
 # Run once per machine after installing mise. Zim loads completions on startup.
 export DOTNET_ROOT="$HOME/.local/share/mise/dotnet-root"
