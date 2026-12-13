@@ -11,11 +11,15 @@ typeset -U path PATH
     "$HOME/.local/share/mise/shims"(N-/)
   )
 
-  dirs+=(
-    "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS"
-    /Applications/Ghostty.app/Contents/MacOS
-  )
-  dirs+=(/opt/homebrew/bin /opt/homebrew/sbin "$HOME/Library/Application Support/Coursier/bin")
+  if [[ $OSTYPE == darwin* ]]; then
+    dirs+=(
+      "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS"
+      /Applications/Ghostty.app/Contents/MacOS
+    )
+    dirs+=(/opt/homebrew/bin /opt/homebrew/sbin "$HOME/Library/Application Support/Coursier/bin")
+  else
+    dirs+=("$HOME/.local/share/coursier/bin")
+  fi
 
   path=(
     "${dirs[@]}" "${path[@]}"
