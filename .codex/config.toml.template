@@ -13,17 +13,21 @@ notify = [
 
 [sandbox_workspace_write]
 writable_roots = [
+  "$HOME/.cache/mise",
   "$HOME/.cache/prek",
   "$HOME/.cache/uv",
   "$HOME/.cargo",
   "$HOME/.dotnet",
   "$HOME/.gradle",
   "$HOME/.local/share/NuGet",
+  "$HOME/.local/share/mise",
   "$HOME/.local/share/uv",
+  "$HOME/.local/state/mise",
   "$HOME/.m2",
   "$HOME/.nuget/packages",
   "$HOME/Dev/go",
   "$HOME/Library/Caches/go-build",
+  "$HOME/Library/Caches/mise",
   "$HOME/Library/Caches/ms-playwright",
   "$HOME/Library/pnpm",
 ]
