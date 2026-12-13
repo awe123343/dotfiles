@@ -1,6 +1,6 @@
-# Set DEV_DIR locally before loading the optional TTD environment.
+# Set DEV_DIR locally before loading the optional work environment.
 export DEV_DIR="$HOME/Dev"
-[[ -r ~/.zshrc.ttd ]] && source ~/.zshrc.ttd
+[[ -r ~/.zshrc.work ]] && source ~/.zshrc.work
 
 export DOTNET_ROOT="$HOME/.local/share/mise/dotnet-root"
 export GOPATH="$DEV_DIR/go"
