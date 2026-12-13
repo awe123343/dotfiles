@@ -107,8 +107,6 @@ brew "qemu"
 brew "resvg"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
-# CLI proxy to minimize LLM token consumption
-brew "rtk"
 # Cross-platform network monitoring terminal UI with deep packet inspection
 brew "rustnet"
 # 7-Zip is a file archiver with a high compression ratio
