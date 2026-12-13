@@ -166,6 +166,8 @@ export FZF_ALT_C_OPTS=" \
 # fzf keybindings and completion (deferred)
 zsh-defer _zcache fzf --zsh
 
+(( $+commands[mise] )) && zsh-defer -c 'eval "$(mise activate zsh)"'
+
 # fnm (env deferred, completions cached)
 function _setup_fnm() {
   # Completions: source cache, regenerate in background

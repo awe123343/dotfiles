@@ -87,6 +87,8 @@ brew "make"
 brew "mas"
 # Java-based project management
 brew "maven"
+# Polyglot runtime manager
+brew "mise"
 # Protocol buffers (Google's data interchange format)
 brew "protobuf"
 # Remote terminal application
@@ -111,8 +113,6 @@ brew "resvg"
 brew "ripgrep"
 # CLI proxy to minimize LLM token consumption
 brew "rtk"
-# Powerful, clean, object-oriented scripting language
-brew "ruby"
 # Cross-platform network monitoring terminal UI with deep packet inspection
 brew "rustnet"
 # 7-Zip is a file archiver with a high compression ratio

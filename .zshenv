@@ -8,10 +8,6 @@ export GOBIN="$GOPATH/bin"
 
 export JAVA_HOME=${JAVA_HOME:-/Library/Java/JavaVirtualMachines/zulu-25.jdk/Contents/Home}
 export PNPM_HOME="$HOME/Library/pnpm"
-if [[ -d /opt/homebrew/opt/ruby/bin ]]; then
-  export LDFLAGS="${LDFLAGS:--L/opt/homebrew/opt/ruby/lib}"
-  export CPPFLAGS="${CPPFLAGS:--I/opt/homebrew/opt/ruby/include}"
-fi
 
 if [[ ! -S $SSH_AUTH_SOCK && -r ~/.keychain/$HOST-sh ]]; then
   source ~/.keychain/$HOST-sh
