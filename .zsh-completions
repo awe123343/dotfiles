@@ -8,3 +8,8 @@ if (( $+commands[aws_completer] )); then
   fi
   complete -C aws_completer aws
 fi
+
+if (( $+commands[az] )); then
+  local az_completion="${commands[az]:A:h}/completions/az.completions.zsh"
+  [[ -r $az_completion ]] && source "$az_completion" >/dev/null
+fi
