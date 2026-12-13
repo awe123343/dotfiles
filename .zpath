@@ -2,14 +2,14 @@ typeset -U path PATH
 
 () {
   local -a dirs=(
-    "$DEV_DIR/google-cloud-sdk/bin"
     "$HOME/.local/bin"
     "$HOME/.cargo/bin"
-    "$DEV_DIR/flutter/bin"
+    "$JAVA_HOME/bin"
     "$PNPM_HOME/bin"
     "$GOBIN"
-    "$JAVA_HOME/bin"
     "$HOME/.krew/bin"
+    "$DEV_DIR/google-cloud-sdk/bin"(N-/)
+    "$DEV_DIR/flutter/bin"
   )
 
   # Respect an inherited fnm selection before falling back to the shim.
