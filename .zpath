@@ -8,11 +8,8 @@ typeset -U path PATH
     "$PNPM_HOME/bin"
     "$GOBIN"
     "$HOME/.krew/bin"(N-/)
+    "$HOME/.local/share/mise/shims"(N-/)
   )
-
-  # Respect an inherited fnm selection before falling back to the shim.
-  [[ -n $FNM_MULTISHELL_PATH && -d $FNM_MULTISHELL_PATH/bin ]] && dirs+=("$FNM_MULTISHELL_PATH/bin")
-  dirs+=("$HOME/.local/share/fnm-shim/bin" "$HOME/.local/share/mise/shims"(N-/))
 
   dirs+=(
     "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS"

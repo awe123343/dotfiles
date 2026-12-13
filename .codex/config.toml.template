@@ -20,7 +20,6 @@ writable_roots = [
   "$HOME/.gradle",
   "$HOME/.local/share/NuGet",
   "$HOME/.local/share/uv",
-  "$HOME/.local/state/fnm_multishells",
   "$HOME/.m2",
   "$HOME/.nuget/packages",
   "$HOME/Dev/go",

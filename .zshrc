@@ -166,23 +166,6 @@ export FZF_ALT_C_OPTS=" \
 # fzf keybindings and completion (deferred)
 zsh-defer _zcache fzf --zsh
 
-# fnm (env deferred, completions cached)
-function _setup_fnm() {
-  # Completions: source cache, regenerate in background
-  [[ -f "$ZSH_COMPLETIONS_CACHE/_fnm" ]] && source "$ZSH_COMPLETIONS_CACHE/_fnm"
-  _zcache_refresh "$ZSH_COMPLETIONS_CACHE/_fnm" command fnm completions --shell zsh
-  # Env: must eval each time (node version can change)
-  # Known limit: this execs fnm in every shell (it creates a per-shell
-  # multishell link and applies the cwd's version file), so a cold Gatekeeper
-  # verdict for fnm still blocks input once after a reboot or fnm upgrade.
-  eval "$(fnm env --use-on-cd --version-file-strategy recursive --shell zsh)"
-  # fnm never removes its per-shell multishell links (unmerged upstream fixes:
-  # Schniz/fnm#865, #1480). They pile up but are harmless; clear old ones by
-  # hand when needed (a shell open longer than that loses node until `fnm use`):
-  #   fd -t l --changed-before 7d . ~/.local/state/fnm_multishells -X rm
-}
-(( $+commands[fnm] )) && zsh-defer _setup_fnm
-
 # zoxide (deferred)
 zsh-defer _zcache zoxide init zsh
 
