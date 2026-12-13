@@ -4,7 +4,7 @@ dotnet = ["11", "10", "8"]
 flutter = "3.24.5"
 gcloud = "latest"
 java = "zulu-25"
-node = "lts"
+node = ["lts", "26", "24", "22"]
 ruby = "latest"
 
 [settings]
