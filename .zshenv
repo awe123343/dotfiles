@@ -6,7 +6,7 @@ export DOTNET_ROOT=/usr/local/share/dotnet
 export GOPATH="$DEV_DIR/go"
 export GOBIN="$GOPATH/bin"
 
-export JAVA_HOME=${JAVA_HOME:-/Library/Java/JavaVirtualMachines/zulu-25.jdk/Contents/Home}
+export JAVA_HOME=${JAVA_HOME:-$HOME/.local/share/mise/installs/java/zulu-25}
 export PNPM_HOME="$HOME/Library/pnpm"
 
 if [[ ! -S $SSH_AUTH_SOCK && -r ~/.keychain/$HOST-sh ]]; then

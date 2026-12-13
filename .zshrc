@@ -221,12 +221,6 @@ POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS=(pyenv command_execution_time time)
 
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=10'
 
-function jdk() {
-  version=$1
-  export JAVA_HOME=$(/usr/libexec/java_home -v"$version");
-  export PATH=$JAVA_HOME/bin:$PATH
-}
-
 function y() {
   local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
   yazi "$@" --cwd-file="$tmp"

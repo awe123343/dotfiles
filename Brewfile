@@ -259,16 +259,6 @@ cask "transmit"
 cask "wezterm"
 # Gecko based web browser
 cask "zen"
-# OpenJDK distribution from Azul
-cask "zulu@11"
-# OpenJDK distribution from Azul
-cask "zulu@17"
-# OpenJDK distribution from Azul
-cask "zulu@21"
-# OpenJDK distribution from Azul
-cask "zulu@25"
-# OpenJDK distribution from Azul
-cask "zulu@8"
 mas "AdGuard for Safari", id: 1440147259
 mas "Evernote", id: 406056744
 mas "Goodnotes", id: 1444383602

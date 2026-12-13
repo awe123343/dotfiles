@@ -4,7 +4,7 @@ typeset -U path PATH
   local -a dirs=(
     "$HOME/.local/bin"
     "$HOME/.cargo/bin"
-    "$JAVA_HOME/bin"
+    "$JAVA_HOME/bin"(N-/)
     "$PNPM_HOME/bin"
     "$GOBIN"
     "$HOME/.krew/bin"(N-/)
