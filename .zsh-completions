@@ -13,3 +13,7 @@ if (( $+commands[az] )); then
   local az_completion="${commands[az]:A:h}/completions/az.completions.zsh"
   [[ -r $az_completion ]] && source "$az_completion" >/dev/null
 fi
+
+if (( $+commands[databricks] )); then
+  _zcache databricks completion zsh
+fi
