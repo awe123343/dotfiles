@@ -169,6 +169,9 @@ zsh-defer _zcache fzf --zsh
 # zoxide (deferred)
 zsh-defer _zcache zoxide init zsh
 
+# pnpm and pn completions (deferred)
+zsh-defer _zcache pnpm completion zsh
+
 # uv/uvx (completions cached, regenerate in background)
 function _setup_uv() {
   [[ -f "$ZSH_COMPLETIONS_CACHE/_uv" ]] && source "$ZSH_COMPLETIONS_CACHE/_uv"
