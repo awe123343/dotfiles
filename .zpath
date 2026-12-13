@@ -7,9 +7,9 @@ typeset -U path PATH
     "$JAVA_HOME/bin"
     "$PNPM_HOME/bin"
     "$GOBIN"
-    "$HOME/.krew/bin"
+    "$HOME/.krew/bin"(N-/)
     "$DEV_DIR/google-cloud-sdk/bin"(N-/)
-    "$DEV_DIR/flutter/bin"
+    "$DEV_DIR/flutter/bin"(N-/)
   )
 
   # Respect an inherited fnm selection before falling back to the shim.
