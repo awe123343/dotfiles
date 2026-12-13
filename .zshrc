@@ -233,7 +233,7 @@ function y() {
 }
 
 # OrbStack (deferred)
-zsh-defer source ~/.orbstack/shell/init.zsh 2>/dev/null || :
+[[ -r ~/.orbstack/shell/init.zsh ]] && zsh-defer source ~/.orbstack/shell/init.zsh
 
 # Activate last so earlier deferred tasks don't trigger mise's precmd hook.
 if (( $+commands[mise] )); then
