@@ -1,0 +1,35 @@
+typeset -U path PATH
+
+() {
+  local -a dirs=(
+    "$DEV_DIR/google-cloud-sdk/bin"
+    "$HOME/.local/bin"
+    "$HOME/.cargo/bin"
+    "$DEV_DIR/flutter/bin"
+    "$PNPM_HOME/bin"
+    "$GOBIN"
+    "$JAVA_HOME/bin"
+    "$HOME/.krew/bin"
+  )
+
+  # Respect an inherited fnm selection before falling back to the shim.
+  [[ -n $FNM_MULTISHELL_PATH && -d $FNM_MULTISHELL_PATH/bin ]] && dirs+=("$FNM_MULTISHELL_PATH/bin")
+  dirs+=("$HOME/.local/share/fnm-shim/bin")
+
+  dirs+=(
+    "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS"
+    /Applications/Ghostty.app/Contents/MacOS
+  )
+  if [[ -d /opt/homebrew/opt/ruby/bin ]]; then
+    # Derive the gem ABI directory without running Ruby.
+    local -a abi=(/opt/homebrew/opt/ruby/lib/ruby/[0-9]*(N[-1]:t))
+    local gem_home=${GEM_HOME:-/opt/homebrew/lib/ruby/gems/$abi[1]}
+    dirs+=("${gem_home:a}/bin" /opt/homebrew/opt/ruby/bin)
+  fi
+  dirs+=(/opt/homebrew/bin /opt/homebrew/sbin "$HOME/Library/Application Support/Coursier/bin")
+
+  path=(
+    "${dirs[@]}" "${path[@]}"
+    "$DOTNET_ROOT" "$HOME/.dotnet/tools" "$DOTNET_ROOT/tools"
+  )
+}
