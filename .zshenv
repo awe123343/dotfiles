@@ -2,7 +2,7 @@
 export DEV_DIR="$HOME/Dev"
 [[ -r ~/.zshrc.ttd ]] && source ~/.zshrc.ttd
 
-export DOTNET_ROOT=/usr/local/share/dotnet
+export DOTNET_ROOT="$HOME/.local/share/mise/dotnet-root"
 export GOPATH="$DEV_DIR/go"
 export GOBIN="$GOPATH/bin"
 

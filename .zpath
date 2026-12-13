@@ -19,6 +19,6 @@ typeset -U path PATH
 
   path=(
     "${dirs[@]}" "${path[@]}"
-    "$DOTNET_ROOT" "$HOME/.dotnet/tools" "$DOTNET_ROOT/tools"
+    "$HOME/.dotnet/tools"
   )
 }
