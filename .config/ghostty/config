@@ -66,3 +66,6 @@ link-url = true
 
 # --- Clipboard ---
 copy-on-select = clipboard
+
+# --- Local Overrides ---
+config-file = ?config.local
