@@ -7,6 +7,11 @@ dotnet = ["11", "10", "8"]
 flutter = "3.24.5"
 gcloud = { version = "latest", components = ["gke-gcloud-auth-plugin"] }
 "github:Azure/azclips" = { version = "latest", filter_bins = "az" }
+hyperfine = { version = "latest", postinstall = '''
+set -- "$MISE_TOOL_INSTALL_PATH/autocomplete/_hyperfine"
+[ -f "$1" ] || set -- "$MISE_TOOL_INSTALL_PATH"/*/autocomplete/_hyperfine
+~/.config/mise/zsh-completion.sh hyperfine "$@"
+''' }
 java = "zulu-25"
 kubectl = "latest"
 kubectx = "latest"
@@ -17,6 +22,8 @@ printf '%s\n' '#!/bin/sh' 'exec kubectl-oidc_login __complete "$@"' > "$helper" 
 ''' }
 kubens = "latest"
 node = "lts"
+# Zim provides _protoc through zsh-users/zsh-completions.
+protoc = "latest"
 ruby = "latest"
 tanka = "latest"
 
