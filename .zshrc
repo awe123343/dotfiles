@@ -39,9 +39,6 @@ if [[ ! ${ZIM_HOME}/init.zsh -nt ${ZDOTDIR:-${HOME}}/.zimrc ]]; then
   source ${ZIM_HOME}/zimfw.zsh init -q
 fi
 
-# Oh My Zsh plugins loaded through Zim expect this cache root to be defined.
-typeset -g ZSH_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/oh-my-zsh"
-
 # Completions/init cache directory
 ZSH_COMPLETIONS_CACHE="$HOME/.cache/zsh/completions"
 ZSH_SITE_FUNCTIONS="$ZSH_COMPLETIONS_CACHE/site-functions"
@@ -153,8 +150,11 @@ function git() {
   fi
 }
 
-# Initialize modules.
-fpath=("$HOME/.local/share/zsh/site-functions"(N-/) $fpath)
+# The OMZ kubectl plugin refreshes _kubectl here in the background.
+typeset -g ZSH_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/oh-my-zsh"
+[[ -d "$ZSH_CACHE_DIR/completions" ]] || mkdir -p "$ZSH_CACHE_DIR/completions"
+
+fpath=("$ZSH_CACHE_DIR/completions" "$HOME/.local/share/zsh/site-functions"(N-/) $fpath)
 source ${ZIM_HOME}/init.zsh
 unfunction git
 _zcache_refresh $ZSH_COMPLETIONS_CACHE/git_version command git version

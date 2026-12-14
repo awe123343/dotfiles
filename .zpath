@@ -7,7 +7,6 @@ typeset -U path PATH
     "$JAVA_HOME/bin"(N-/)
     "$PNPM_HOME/bin"
     "$GOBIN"
-    "$HOME/.krew/bin"(N-/)
     "$HOME/.local/share/mise/shims"(N-/)
   )
 
