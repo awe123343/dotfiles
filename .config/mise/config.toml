@@ -6,6 +6,16 @@ flutter = "3.24.5"
 gcloud = "latest"
 "github:Azure/azclips" = { version = "latest", filter_bins = "az" }
 java = "zulu-25"
+kubectl = { version = "latest", postinstall = '~/.config/mise/zsh-completion.sh kubectl' }
+kubectx = "latest"
+# Keep Azure first because int128 also ships a binary named kubelogin.
+azure-kubelogin = { version = "latest", postinstall = '~/.config/mise/zsh-completion.sh kubelogin' }
+# kubectl dispatches plugin completion through kubectl_complete-<plugin>.
+kubelogin = { version = "latest", postinstall = '''
+helper="$MISE_TOOL_INSTALL_PATH/kubectl_complete-oidc_login"
+printf '%s\n' '#!/bin/sh' 'exec kubectl-oidc_login __complete "$@"' > "$helper" && chmod +x "$helper"
+''' }
+kubens = "latest"
 node = "lts"
 ruby = "latest"
 

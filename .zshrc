@@ -39,9 +39,6 @@ if [[ ! ${ZIM_HOME}/init.zsh -nt ${ZDOTDIR:-${HOME}}/.zimrc ]]; then
   source ${ZIM_HOME}/zimfw.zsh init -q
 fi
 
-# Oh My Zsh plugins loaded through Zim expect this cache root to be defined.
-typeset -g ZSH_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/oh-my-zsh"
-
 # Completions/init cache directory
 ZSH_COMPLETIONS_CACHE="$HOME/.cache/zsh/completions"
 ZSH_SITE_FUNCTIONS="$ZSH_COMPLETIONS_CACHE/site-functions"

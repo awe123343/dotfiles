@@ -1,3 +1,6 @@
+# Let Zim run compinit once on Debian and Ubuntu.
+skip_global_compinit=1
+
 # Set DEV_DIR locally before loading the optional work environment.
 export DEV_DIR="$HOME/Dev"
 [[ -r ~/.zshrc.work ]] && source ~/.zshrc.work

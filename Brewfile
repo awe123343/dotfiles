@@ -63,10 +63,6 @@ brew "jj"
 brew "jsonnet"
 # User-friendly front-end to ssh-agent(1)
 brew "keychain"
-# Tool that can switch between kubectl contexts easily and create aliases
-brew "kubectx"
-# Kubernetes command-line interface
-brew "kubernetes-cli"
 # Template-free customization of Kubernetes YAML manifests
 brew "kustomize"
 # Sophisticated file transfer program
