@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+
 set -euo pipefail
 
 dir="$HOME/.local/share/zsh/site-functions"

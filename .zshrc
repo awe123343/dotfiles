@@ -116,8 +116,8 @@ function _zcache_generate() {
   script=$(command "$@") || return
   [[ $script == '#compdef '*$'\n'* ]] || return 1
   print -rl -- "${script%%$'\n'*}" "$stamp" "${script#*$'\n'}"
-  # pnpm registers both commands but never invokes its function on first Tab.
-  if [[ $1 == pnpm ]]; then
+  # Some pnpm generators only register the handler on first Tab.
+  if [[ $1 == pnpm && $script != *'_pnpm_completion "$@"'* ]]; then
     print -r -- '_pnpm_completion "$@"'
   fi
 }
