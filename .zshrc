@@ -46,7 +46,7 @@ typeset -g ZSH_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/oh-my-zsh"
 ZSH_COMPLETIONS_CACHE="$HOME/.cache/zsh/completions"
 ZSH_SITE_FUNCTIONS="$ZSH_COMPLETIONS_CACHE/site-functions"
 [[ -d "$ZSH_SITE_FUNCTIONS" ]] || mkdir -p "$ZSH_SITE_FUNCTIONS"
-fpath=("$ZSH_SITE_FUNCTIONS" "$HOME/.local/share/mise/installs/databricks-cli/global"(N-/) $fpath)
+fpath=("$ZSH_SITE_FUNCTIONS" $fpath)
 
 # Startup init caches. Avoids exec'ing Homebrew (ad-hoc signed) binaries on
 # the startup path: when their Gatekeeper verdict isn't cached, syspolicyd
@@ -154,6 +154,7 @@ function git() {
 }
 
 # Initialize modules.
+fpath=("$HOME/.local/share/zsh/site-functions"(N-/) $fpath)
 source ${ZIM_HOME}/init.zsh
 unfunction git
 _zcache_refresh $ZSH_COMPLETIONS_CACHE/git_version command git version
