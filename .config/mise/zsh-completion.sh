@@ -4,7 +4,7 @@ set -euo pipefail
 
 dir="$HOME/.local/share/zsh/site-functions"
 if [[ $1 == --clean ]]; then
-  for file in "$dir"/_{databricks,kubectl,kubelogin}; do
+  for file in "$dir"/_*; do
     [[ -L $file && ! -e $file ]] || continue
     if [[ $(readlink "$file") == */mise/installs/*/global/"${file##*/}" ]]; then
       rm -f "$file"
