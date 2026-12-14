@@ -44,7 +44,9 @@ typeset -g ZSH_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/oh-my-zsh"
 
 # Completions/init cache directory
 ZSH_COMPLETIONS_CACHE="$HOME/.cache/zsh/completions"
-[[ -d "$ZSH_COMPLETIONS_CACHE" ]] || mkdir -p "$ZSH_COMPLETIONS_CACHE"
+ZSH_SITE_FUNCTIONS="$ZSH_COMPLETIONS_CACHE/site-functions"
+[[ -d "$ZSH_SITE_FUNCTIONS" ]] || mkdir -p "$ZSH_SITE_FUNCTIONS"
+fpath=("$ZSH_SITE_FUNCTIONS" "$HOME/.local/share/mise/installs/databricks-cli/global"(N-/) $fpath)
 
 # Startup init caches. Avoids exec'ing Homebrew (ad-hoc signed) binaries on
 # the startup path: when their Gatekeeper verdict isn't cached, syspolicyd
@@ -67,55 +69,63 @@ function _zcache_refresh() {
   local f=$1; shift
   {
     local t
-    t=$(mktemp "$f.XXXXXX") || exit
+    t=$(mktemp "${f:h}/.${f:t}.XXXXXX") || exit
     "$@" >| $t && [[ -s $t ]] && mv -f $t $f || rm -f $t
   } </dev/null >/dev/null 2>&1 &|
 }
 
-# Register standalone completion functions without adding a changing directory
-# to Zim's fpath. Init scripts (including pnpm and pn) need sourcing.
-function _zcache_load() {
-  if [[ ! -s $1 ]]; then
-    _zcache_pending+=("$1")
-    add-zsh-hook precmd _zcache_load_pending
-  elif [[ ${1:t} == _* ]]; then
-    autoload -Uz "$1"
-    local fn=${1:t}
-    compdef "$fn" "${fn#_}"
-  else
-    source "$1"
-  fi
-}
-
+# Zim scans fpath before deferred generators run. Register new files once ready.
 autoload -Uz add-zsh-hook
 typeset -ga _zcache_pending
 function _zcache_load_pending() {
   local f
+  local -a header
   for f in "${_zcache_pending[@]}"; do
-    [[ -s $f ]] && _zcache_load "$f" && _zcache_pending=(${_zcache_pending:#$f})
+    [[ -s $f ]] || continue
+    if [[ ${f:t} == _* ]]; then
+      read -rA header < "$f"
+      compdef -a "${f:t}" "${header[@]:1}" || continue
+    else
+      source "$f" || continue
+    fi
+    _zcache_pending=(${_zcache_pending:#$f})
   done
   (( $#_zcache_pending )) || add-zsh-hook -d precmd _zcache_load_pending
+}
+
+function _zcache_wait() {
+  _zcache_pending+=("$1")
+  add-zsh-hook precmd _zcache_load_pending
 }
 
 function _zcache() {
   (( $+commands[$1] )) || return
   local f="$ZSH_COMPLETIONS_CACHE/init_$1"
-  _zcache_load "$f"
+  if [[ -s $f ]]; then
+    source "$f"
+  else
+    _zcache_wait "$f"
+  fi
   _zcache_refresh "$f" command "$@"
 }
 
-# Publish the executable fingerprint and script together, only on success.
+# compinit needs #compdef on line one. Store the fingerprint on line two.
 function _zcache_generate() {
   local stamp=$1 script
   shift
-  script=$(command "$@") && [[ -n $script ]] && print -rl -- "$stamp" "$script"
+  script=$(command "$@") || return
+  [[ $script == '#compdef '*$'\n'* ]] || return 1
+  print -rl -- "${script%%$'\n'*}" "$stamp" "${script#*$'\n'}"
+  # pnpm registers both commands but never invokes its function on first Tab.
+  if [[ $1 == pnpm ]]; then
+    print -r -- '_pnpm_completion "$@"'
+  fi
 }
 
 function _zcache_completion() {
   (( $+commands[$1] )) || return 0
-  local f="$ZSH_COMPLETIONS_CACHE/_$1" cached
-  [[ $1 == pnpm ]] && f="$ZSH_COMPLETIONS_CACHE/init_pnpm"
-  _zcache_load "$f"
+  local f="$ZSH_SITE_FUNCTIONS/_$1" header cached
+  [[ -s $f && ${_comps[$1]} == _$1 ]] || _zcache_wait "$f"
 
   # Resolve versioned symlinks and detect in-place upgrades without running --version.
   local exe=${commands[$1]:A}
@@ -123,7 +133,12 @@ function _zcache_completion() {
   zmodload -F zsh/stat b:zstat
   zstat -H info -- "$exe" || return
   local stamp="# ${(qqqq)exe} $info[inode] $info[mtime] $info[size]"
-  [[ -s $f ]] && IFS= read -r cached < "$f"
+  if [[ -s $f ]]; then
+    {
+      IFS= read -r header
+      IFS= read -r cached
+    } < "$f"
+  fi
   [[ $cached == "$stamp" ]] || _zcache_refresh "$f" _zcache_generate "$stamp" "$@"
 }
 

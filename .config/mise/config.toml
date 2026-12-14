@@ -1,6 +1,6 @@
 [tools]
 aws-cli = "latest"
-databricks-cli = "latest"
+databricks-cli = { version = "latest", postinstall = 'databricks completion zsh > "$MISE_TOOL_INSTALL_PATH/_databricks"' }
 dotnet = ["11", "10", "8"]
 flutter = "3.24.5"
 gcloud = "latest"
