@@ -154,10 +154,17 @@ function git() {
 typeset -g ZSH_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/oh-my-zsh"
 [[ -d "$ZSH_CACHE_DIR/completions" ]] || mkdir -p "$ZSH_CACHE_DIR/completions"
 
-fpath=("$ZSH_CACHE_DIR/completions" "$HOME/.local/share/zsh/site-functions"(N-/) $fpath)
+fpath=("$HOME/.local/share/zsh/site-functions"(N-/) $fpath)
 source ${ZIM_HOME}/init.zsh
 unfunction git
 _zcache_refresh $ZSH_COMPLETIONS_CACHE/git_version command git version
+
+# OMZ rewrites _kubectl on every launch. Register it after Zim scans mtimes
+# so the refresh doesn't invalidate the entire completion dump.
+if (( $+commands[kubectl] && $+functions[compdef] )); then
+  fpath=("$ZSH_CACHE_DIR/completions" $fpath)
+  compdef -a _kubectl kubectl
+fi
 
 # History settings (Override Zim defaults)
 HISTSIZE=1000000
