@@ -1,4 +1,4 @@
-# Let Zim run compinit once on Debian and Ubuntu.
+# Skip Ubuntu's global compinit so Zim runs it once after fpath is ready.
 skip_global_compinit=1
 
 # Set DEV_DIR locally before loading the optional work environment.

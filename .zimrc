@@ -49,10 +49,9 @@ zmodule romkatv/zsh-defer --use degit
 
 # Additional completion definitions for Zsh.
 zmodule zsh-users/zsh-completions --fpath src
+# Add upstream kubectx and kubens completions to fpath before Zim runs compinit.
 zmodule ahmetb/kubectx --use degit --fpath completion
 
-# Enables and configures smart and extensive tab completion.
-# completion must be sourced after all modules that add completion definitions.
 zmodule completion
 
 # ----------------
@@ -68,7 +67,9 @@ zmodule ohmyzsh/ohmyzsh --root plugins/git
 # tmux aliases and utilities
 zmodule ohmyzsh/ohmyzsh --root plugins/tmux
 
-# Zim rebuilds init.zsh after install/update. Keep OMZ's aliases and helpers, skip its completion generator.
+# mise generates _kubectl at install time. Sourcing the full OMZ plugin would
+# regenerate it in every shell. Extract aliases and helpers when Zim builds
+# init.zsh so zimfw update still picks up upstream changes.
 local kubectl_plugin="$ZIM_HOME/modules/ohmyzsh/plugins/kubectl/kubectl.plugin.zsh"
 if [[ -r $kubectl_plugin ]]; then
   local kubectl_aliases
