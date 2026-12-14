@@ -44,7 +44,9 @@ typeset -g ZSH_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/oh-my-zsh"
 
 # Completions/init cache directory
 ZSH_COMPLETIONS_CACHE="$HOME/.cache/zsh/completions"
-[[ -d "$ZSH_COMPLETIONS_CACHE" ]] || mkdir -p "$ZSH_COMPLETIONS_CACHE"
+ZSH_SITE_FUNCTIONS="$ZSH_COMPLETIONS_CACHE/site-functions"
+[[ -d "$ZSH_SITE_FUNCTIONS" ]] || mkdir -p "$ZSH_SITE_FUNCTIONS"
+fpath=("$ZSH_SITE_FUNCTIONS" $fpath)
 
 # Startup init caches. Avoids exec'ing Homebrew (ad-hoc signed) binaries on
 # the startup path: when their Gatekeeper verdict isn't cached, syspolicyd
@@ -56,7 +58,7 @@ ZSH_COMPLETIONS_CACHE="$HOME/.cache/zsh/completions"
 #   dir) isn't retried; the tool loads from the next shell that succeeds.
 # - A cache published while idle at the first prompt loads at the next
 #   prompt, not immediately.
-# - Caches are keyed by tool name only, not binary identity or settings baked
+# - Init caches are keyed by tool name only, not binary identity or settings baked
 #   in at generation time (e.g. zoxide's _ZO_* vars); a mismatch lasts until
 #   the background refresh rewrites the cache for the next shell.
 
@@ -67,36 +69,77 @@ function _zcache_refresh() {
   local f=$1; shift
   {
     local t
-    t=$(mktemp "$f.XXXXXX") || exit
+    t=$(mktemp "${f:h}/.${f:t}.XXXXXX") || exit
     "$@" >| $t && [[ -s $t ]] && mv -f $t $f || rm -f $t
   } </dev/null >/dev/null 2>&1 &|
 }
 
-# Tools whose cache was cold at startup; loaded at a later prompt once the
-# background refresh has published their cache.
+# Zim scans fpath before deferred generators run. Register new files once ready.
 autoload -Uz add-zsh-hook
 typeset -ga _zcache_pending
 function _zcache_load_pending() {
-  local n f
-  for n in $_zcache_pending; do
-    f="$ZSH_COMPLETIONS_CACHE/init_$n"
-    [[ -s $f ]] && source $f && _zcache_pending=(${_zcache_pending:#$n})
+  local f
+  local -a header
+  for f in "${_zcache_pending[@]}"; do
+    [[ -s $f ]] || continue
+    if [[ ${f:t} == _* ]]; then
+      read -rA header < "$f"
+      compdef -a "${f:t}" "${header[@]:1}" || continue
+    else
+      source "$f" || continue
+    fi
+    _zcache_pending=(${_zcache_pending:#$f})
   done
   (( $#_zcache_pending )) || add-zsh-hook -d precmd _zcache_load_pending
 }
 
-# Source tool $1's cached init output, refresh it in the background. A cold
-# cache never blocks: the tool loads at the first prompt after it's ready.
+function _zcache_wait() {
+  _zcache_pending+=("$1")
+  add-zsh-hook precmd _zcache_load_pending
+}
+
 function _zcache() {
   (( $+commands[$1] )) || return
   local f="$ZSH_COMPLETIONS_CACHE/init_$1"
   if [[ -s $f ]]; then
-    source $f
+    source "$f"
   else
-    _zcache_pending+=($1)
-    add-zsh-hook precmd _zcache_load_pending
+    _zcache_wait "$f"
   fi
-  _zcache_refresh $f command "$@"
+  _zcache_refresh "$f" command "$@"
+}
+
+# compinit needs #compdef on line one. Store the fingerprint on line two.
+function _zcache_generate() {
+  local stamp=$1 script
+  shift
+  script=$(command "$@") || return
+  [[ $script == '#compdef '*$'\n'* ]] || return 1
+  print -rl -- "${script%%$'\n'*}" "$stamp" "${script#*$'\n'}"
+  # Some pnpm generators only register the handler on first Tab.
+  if [[ $1 == pnpm && $script != *'_pnpm_completion "$@"'* ]]; then
+    print -r -- '_pnpm_completion "$@"'
+  fi
+}
+
+function _zcache_completion() {
+  (( $+commands[$1] )) || return 0
+  local f="$ZSH_SITE_FUNCTIONS/_$1" header cached
+  [[ -s $f && ${_comps[$1]} == _$1 ]] || _zcache_wait "$f"
+
+  # Resolve versioned symlinks and detect in-place upgrades without running --version.
+  local exe=${commands[$1]:A}
+  local -A info
+  zmodload -F zsh/stat b:zstat
+  zstat -H info -- "$exe" || return
+  local stamp="# ${(qqqq)exe} $info[inode] $info[mtime] $info[size]"
+  if [[ -s $f ]]; then
+    {
+      IFS= read -r header
+      IFS= read -r cached
+    } < "$f"
+  fi
+  [[ $cached == "$stamp" ]] || _zcache_refresh "$f" _zcache_generate "$stamp" "$@"
 }
 
 # omz git plugin runs `git version` while loading; answer it from cache.
@@ -111,6 +154,7 @@ function git() {
 }
 
 # Initialize modules.
+fpath=("$HOME/.local/share/zsh/site-functions"(N-/) $fpath)
 source ${ZIM_HOME}/init.zsh
 unfunction git
 _zcache_refresh $ZSH_COMPLETIONS_CACHE/git_version command git version
@@ -169,17 +213,9 @@ zsh-defer _zcache fzf --zsh
 # zoxide (deferred)
 zsh-defer _zcache zoxide init zsh
 
-# pnpm and pn completions (deferred)
-zsh-defer _zcache pnpm completion zsh
-
-# uv/uvx (completions cached, regenerate in background)
-function _setup_uv() {
-  [[ -f "$ZSH_COMPLETIONS_CACHE/_uv" ]] && source "$ZSH_COMPLETIONS_CACHE/_uv"
-  [[ -f "$ZSH_COMPLETIONS_CACHE/_uvx" ]] && source "$ZSH_COMPLETIONS_CACHE/_uvx"
-  _zcache_refresh "$ZSH_COMPLETIONS_CACHE/_uv" command uv generate-shell-completion zsh
-  _zcache_refresh "$ZSH_COMPLETIONS_CACHE/_uvx" command uvx --generate-shell-completion zsh
-}
-(( $+commands[uv] )) && zsh-defer _setup_uv
+zsh-defer _zcache_completion pnpm completion zsh
+zsh-defer _zcache_completion uv generate-shell-completion zsh
+zsh-defer _zcache_completion uvx --generate-shell-completion zsh
 
 # ============================================================================
 # Aliases & Configuration
