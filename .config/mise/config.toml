@@ -6,7 +6,7 @@ flutter = "3.24.5"
 gcloud = "latest"
 "github:Azure/azclips" = { version = "latest", filter_bins = "az" }
 java = "zulu-25"
-kubectl = { version = "latest", postinstall = '~/.config/mise/zsh-completion.sh kubectl' }
+kubectl = "latest"
 kubectx = "latest"
 # Keep Azure first because int128 also ships a binary named kubelogin.
 azure-kubelogin = { version = "latest", postinstall = '~/.config/mise/zsh-completion.sh kubelogin' }
