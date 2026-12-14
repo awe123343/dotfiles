@@ -51,8 +51,6 @@ brew "gradle"
 brew "grpcurl"
 # Improved top (interactive process viewer)
 brew "htop"
-# Command-line benchmarking tool
-brew "hyperfine"
 # Tools and libraries to manipulate images in select formats
 brew "imagemagick"
 # Update of iperf: measures TCP, UDP, and SCTP bandwidth
@@ -81,8 +79,6 @@ brew "mas"
 brew "maven"
 # Polyglot runtime manager (asdf rust clone)
 brew "mise"
-# Protocol buffers (Google's data interchange format)
-brew "protobuf"
 # Remote terminal application
 brew "mosh"
 # Media player based on MPlayer and mplayer2
