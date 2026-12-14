@@ -1,15 +1,15 @@
 [tools]
 aws-cli = "latest"
+# Keep Azure first because int128 also ships a binary named kubelogin.
+azure-kubelogin = { version = "latest", postinstall = '~/.config/mise/zsh-completion.sh kubelogin' }
 databricks-cli = { version = "latest", postinstall = '~/.config/mise/zsh-completion.sh databricks' }
 dotnet = ["11", "10", "8"]
 flutter = "3.24.5"
-gcloud = "latest"
+gcloud = { version = "latest", components = ["gke-gcloud-auth-plugin"] }
 "github:Azure/azclips" = { version = "latest", filter_bins = "az" }
 java = "zulu-25"
 kubectl = "latest"
 kubectx = "latest"
-# Keep Azure first because int128 also ships a binary named kubelogin.
-azure-kubelogin = { version = "latest", postinstall = '~/.config/mise/zsh-completion.sh kubelogin' }
 # kubectl dispatches plugin completion through kubectl_complete-<plugin>.
 kubelogin = { version = "latest", postinstall = '''
 helper="$MISE_TOOL_INSTALL_PATH/kubectl_complete-oidc_login"
@@ -18,6 +18,7 @@ printf '%s\n' '#!/bin/sh' 'exec kubectl-oidc_login __complete "$@"' > "$helper" 
 kubens = "latest"
 node = "lts"
 ruby = "latest"
+tanka = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["node"]
