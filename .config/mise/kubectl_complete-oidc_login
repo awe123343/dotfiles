@@ -1,3 +1,0 @@
-#!/bin/sh
-
-exec kubectl-oidc_login __complete "$@"
