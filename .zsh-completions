@@ -14,6 +14,4 @@ if (( $+commands[az] )); then
   [[ -r $az_completion ]] && source "$az_completion" >/dev/null
 fi
 
-if (( $+commands[databricks] )); then
-  _zcache databricks completion zsh
-fi
+_zcache_completion databricks completion zsh
