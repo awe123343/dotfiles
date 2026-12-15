@@ -9,6 +9,8 @@ set -g default-terminal "tmux-256color"
 set -g terminal-overrides 'xterm*:smcup@:rmcup@'
 # True color support
 set -ag terminal-overrides ",*:RGB"
+# Mosh 1.4.0 requires an explicit OSC 52 clipboard target. Default to c only when tmux leaves it empty.
+set -as terminal-overrides ',xterm*:Ms=\E]52;%?%p1%l%t%p1%s%ec%;;%p2%s\007'
 
 # -- session creation ----------------------------------------------------------
 
