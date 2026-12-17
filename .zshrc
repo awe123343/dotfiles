@@ -18,12 +18,12 @@ ZIM_HOME=${ZDOTDIR:-${HOME}}/.zim
 # Use emacs keybindings (must be before zim init)
 bindkey -e
 
-# Homebrew (must be before zim init for plugins to find commands)
-if [[ -f /opt/homebrew/bin/brew ]]; then
-  # Keep the toolchain order from .zshenv when shellenv prepends Homebrew.
+# Add Homebrew completions before Zim runs compinit.
+if (( $+commands[brew] )); then
+  # Keep the toolchain order from .zpath when shellenv prepends Homebrew.
   () {
     local saved_path=$PATH
-    eval "$(/opt/homebrew/bin/brew shellenv)"
+    eval "$(brew shellenv zsh)"
     PATH=$saved_path
   }
 fi

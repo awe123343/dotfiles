@@ -17,7 +17,11 @@ typeset -U path PATH
     )
     dirs+=(/opt/homebrew/bin /opt/homebrew/sbin "$HOME/Library/Application Support/Coursier/bin")
   else
-    dirs+=("$HOME/.local/share/coursier/bin")
+    dirs+=(
+      /home/linuxbrew/.linuxbrew/bin
+      /home/linuxbrew/.linuxbrew/sbin
+      "$HOME/.local/share/coursier/bin"
+    )
   fi
 
   path=(
