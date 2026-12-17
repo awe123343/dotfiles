@@ -18,14 +18,9 @@ ZIM_HOME=${ZDOTDIR:-${HOME}}/.zim
 # Use emacs keybindings (must be before zim init)
 bindkey -e
 
-# Add Homebrew completions before Zim runs compinit.
+# Register Homebrew completions before Zim runs compinit.
 if (( $+commands[brew] )); then
-  # Keep the toolchain order from .zpath when shellenv prepends Homebrew.
-  () {
-    local saved_path=$PATH
-    eval "$(brew shellenv zsh)"
-    PATH=$saved_path
-  }
+  fpath=("${commands[brew]:h:h}/share/zsh/site-functions"(N-/) $fpath)
 fi
 
 # Download zimfw plugin manager if missing.
@@ -213,6 +208,19 @@ export FZF_ALT_C_OPTS=" \
   --tree \
   --color=always \
   --icons {} 2>/dev/null || ls -la {}'"
+
+# Skip shellenv when inherited paths match the active brew and its symlink target.
+if (( $+commands[brew] )) &&
+    [[ $HOMEBREW_PREFIX != ${commands[brew]:h:h} ||
+       $HOMEBREW_CELLAR != "$HOMEBREW_PREFIX/Cellar" ||
+       ! $HOMEBREW_REPOSITORY -ef ${commands[brew]:A:h:h} ]]; then
+  function _setup_brew() {
+    # Keep the search order established by .zpath and Zim.
+    local -x PATH=$PATH FPATH=$FPATH
+    eval "$("$1" shellenv zsh)"
+  }
+  zsh-defer _setup_brew "$commands[brew]"
+fi
 
 # fzf keybindings and completion (deferred)
 zsh-defer _zcache fzf --zsh
