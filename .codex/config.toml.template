@@ -223,3 +223,13 @@ command = "'/opt/homebrew/bin/moshi-hook' codex-hook"
 [[hooks.UserPromptSubmit.hooks]]
 type = "command"
 command = "'/opt/homebrew/bin/moshi-hook' codex-hook"
+
+# Companion runs inside Claude Code. Keep its skills available in Codex.
+[hooks.state.'codex@openai-codex:hooks/hooks.json:session_start:0:0']
+enabled = false
+
+[hooks.state.'codex@openai-codex:hooks/hooks.json:session_end:0:0']
+enabled = false
+
+[hooks.state.'codex@openai-codex:hooks/hooks.json:stop:0:0']
+enabled = false
