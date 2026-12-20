@@ -9,16 +9,16 @@
 /.codex/config.toml
 
 !/.config/
+!/.config/*/
 
-!/.config/mise/
 !/.config/mise/config.toml
-
-!/.config/rex/
 !/.config/rex/init.lua
 
 # Track Yazi configuration and dependencies; keep installed flavors local.
-!/.config/yazi/
 !/.config/yazi/yazi.toml
 !/.config/yazi/theme.toml
 !/.config/yazi/package.toml
 /.config/yazi/flavors/
+
+!/.config/herdr/**
+!/.config/herdr-app/**
