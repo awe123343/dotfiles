@@ -1,0 +1,122 @@
+onboarding = false
+
+[theme]
+name = "catppuccin"
+
+[theme.custom]
+panel_bg = "#141b1e"
+sidebar_bg = "#101517"
+active_row_bg = "#2d3537"
+selection_bg = "#485254"
+surface_dim = "#0c1012"
+surface0 = "#232a2d"
+surface1 = "#2d3537"
+overlay0 = "#67b0e8"
+overlay1 = "#b3b9b8"
+text = "#dadada"
+subtext0 = "#b3b9b8"
+accent = "#fab387"
+blue = "#67b0e8"
+peach = "#fab387"
+mauve = "#c47fd5"
+green = "#8ccf7e"
+yellow = "#e5c76b"
+red = "#e57474"
+teal = "#6cbfbf"
+
+[terminal]
+new_cwd = "follow"
+
+[ui]
+# Leave the full grid to the shell. Ctrl+B b brings back Spaces and Agents.
+sidebar_start_collapsed = true
+sidebar_collapsed_mode = "hidden"
+tab_bar_position = "bottom"
+tab_bar_right_separator = "  "
+tab_bar_right = [
+  { type = "zoom" },
+  { type = "command", command = 'sh "$HOME/.config/herdr/status.sh"', interval_seconds = 5, timeout_seconds = 4 },
+  { type = "datetime", format = "󰃰 %Y-%m-%d %H:%M" },
+]
+window_title = "{hostname} ❐ {workspace} ● {tab}"
+prompt_new_tab_name = false
+pane_outer_borders = false
+pane_gaps = false
+pane_scrollbars = false
+show_agent_labels_on_pane_borders = true
+mouse_capture = true
+copy_on_select = true
+
+[ui.toast]
+delivery = "herdr"
+
+[keys]
+prefix = "ctrl+b"
+new_workspace = ["prefix+ctrl+c", "prefix+shift+n"]
+workspace_picker = ["prefix+s", "prefix+ctrl+f", "prefix+w"]
+previous_workspace = "prefix+("
+next_workspace = "prefix+)"
+rename_workspace = ["prefix+$", "prefix+shift+w"]
+settings = "prefix+shift+c"
+detach = "prefix+d"
+reload_config = "prefix+r"
+resize_mode = "prefix+shift+r"
+open_notification_target = "prefix+shift+o"
+goto = ["prefix+g", "prefix+q"]
+rename_tab = "prefix+comma"
+close_tab = ["prefix+ampersand", "prefix+shift+x"]
+previous_tab = ["prefix+ctrl+h", "prefix+backspace"]
+next_tab = ["prefix+ctrl+l", "prefix+n"]
+move_tab_previous = ["prefix+ctrl+shift+h", "prefix+alt+h"]
+move_tab_next = ["prefix+ctrl+shift+l", "prefix+alt+l"]
+rename_pane = ["prefix+shift+t", "prefix+shift+p"]
+split_horizontal = ["prefix+minus", "prefix+double_quote"]
+split_vertical = ["prefix+_", "prefix+percent", "prefix+v"]
+zoom = ["prefix+z", "prefix+plus"]
+copy_mode = ["prefix+[", "prefix+enter"]
+clear_pane = "prefix+ctrl+k"
+cycle_pane_next = "prefix+o"
+last_pane = ["prefix+semicolon", "prefix+tab", "ctrl+backslash"]
+focus_pane_left = ["prefix+h", "prefix+left"]
+focus_pane_down = ["prefix+j", "prefix+down"]
+focus_pane_up = ["prefix+k", "prefix+up"]
+focus_pane_right = ["prefix+l", "prefix+right"]
+resize_pane_left = ["prefix+shift+h", "prefix+ctrl+left"]
+resize_pane_down = ["prefix+shift+j", "prefix+ctrl+down"]
+resize_pane_up = ["prefix+shift+k", "prefix+ctrl+up"]
+resize_pane_right = ["prefix+shift+l", "prefix+ctrl+right"]
+swap_pane_left = "prefix+alt+left"
+swap_pane_down = "prefix+alt+down"
+swap_pane_up = "prefix+alt+up"
+swap_pane_right = "prefix+alt+right"
+
+# Like vim-tmux-navigator, send the original control character to editors.
+[[keys.command]]
+key = "ctrl+h"
+type = "shell"
+command = 'sh "$HOME/.config/herdr/navigate.sh" h left'
+
+[[keys.command]]
+key = "ctrl+j"
+type = "shell"
+command = 'sh "$HOME/.config/herdr/navigate.sh" j down'
+
+[[keys.command]]
+key = "ctrl+k"
+type = "shell"
+command = 'sh "$HOME/.config/herdr/navigate.sh" k up'
+
+[[keys.command]]
+key = "ctrl+l"
+type = "shell"
+command = 'sh "$HOME/.config/herdr/navigate.sh" l right'
+
+[[keys.command]]
+key = "prefix+<"
+type = "shell"
+command = 'sh "$HOME/.config/herdr/swap.sh" -1'
+
+[[keys.command]]
+key = "prefix+>"
+type = "shell"
+command = 'sh "$HOME/.config/herdr/swap.sh" 1'
