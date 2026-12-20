@@ -12,7 +12,7 @@
 !/.config/*/
 
 !/.config/mise/config.toml
-!/.config/rex/init.lua
+!/.config/rex/**
 
 # Track Yazi configuration and dependencies; keep installed flavors local.
 !/.config/yazi/yazi.toml
