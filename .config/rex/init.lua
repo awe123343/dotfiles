@@ -64,6 +64,7 @@ prefix("ctrl+f", "session.switch")
 for _, key in ipairs({ "w", "q", "f" }) do
   prefix(key, "pane.go_to")
 end
+prefix("c", "client.tab.new")
 prefix(",", "client.tab.rename")
 prefix("backspace", "client.tab.previous")
 repeatable("ctrl+h", "client.tab.previous")
@@ -76,30 +77,29 @@ for index = 1, 9 do
   prefix(tostring(index), "client.tab.goto", { index = index })
 end
 
--- .tmux.conf.local starts tabs in the default directory. Native splits
--- keep the pane's working directory. Resolve paths on the session's host.
-local function new_tab(ctx, options)
-  local window = assert(rex.session.new_window{
-    layout = rex.layout.block{ flavor = "com.superlogical.terminal.shell", options = options },
-  })
-  -- The Mac client can be showing a different tab from the server's active one.
-  rex.client.queue("session.select", { session_id = ctx.session_id, window_id = window.window_id })
+-- The Mac can show a different tab from the server. Stay on the current
+-- host when syncing it: session.select can fail for remote session IDs.
+local function show_tab(view, window_id)
+  for index, window in ipairs(view.windows) do
+    if window.window_id == window_id then
+      rex.client.queue("client.tab.goto", { index = index })
+      return
+    end
+  end
 end
-rex.action{
-  name = "new_shell_tab",
-  title = "New Tab in Default Directory",
-  run = function(ctx) new_tab(ctx) end,
-}
-prefix("c", "new_shell_tab")
 
 rex.action{
   name = "edit_rex_config",
   title = "Edit Host's Rex Config",
-  run = function(ctx)
-    new_tab(ctx, { command = { "/bin/sh", "-c", [[
+  run = function()
+    local command = { "/bin/sh", "-c", [[
       config=${REX_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/rex/init.lua}
       exec "${VISUAL:-${EDITOR:-vi}}" "$config"
-    ]] } })
+    ]] }
+    local window = assert(rex.session.new_window{
+      layout = rex.layout.block{ flavor = "com.superlogical.terminal.shell", options = { command = command } },
+    })
+    show_tab(assert(rex.session.view()), window.window_id)
   end,
 }
 prefix("e", "edit_rex_config")
@@ -177,36 +177,29 @@ for _, key in ipairs({ "shift+-", "shift+5", "v" }) do
   prefix(key, "pane.split", { direction = "right" })
 end
 
--- Use Rex's focus history. Limit the search to the right tab or session.
-local function last(ctx, kind)
-  local query = {}
-  if kind == "session" then
-    query.not_session_id = ctx.session_id
-  else
+-- Scope history to the current tab or session. Native Navigate Back crosses both.
+local function last_pane(ctx)
+  local pane = locate(ctx)
+  if not pane then return end
+  assert(rex.call("focus_history.reverse", { session_id = ctx.session_id, window_id = pane.window.window_id }))
+end
+rex.action{ name = "last_pane", title = "Return to Last Pane", run = last_pane }
+prefix(";", "last_pane")
+
+rex.action{
+  name = "last_tab",
+  title = "Return to Last Tab",
+  run = function(ctx)
     local pane = locate(ctx)
     if not pane then return end
-    query.session_id = ctx.session_id
-    if kind == "tab" then
-      query.not_window_id = pane.window.window_id
-    else
-      query.window_id = pane.window.window_id
-    end
-  end
-  local previous = assert(rex.call("focus_history.reverse", query))
-  if previous.reversed and kind ~= "pane" then
-    rex.client.queue("session.select", { session_id = previous.session_id, window_id = previous.window_id })
-  end
-end
-
-for key, kind in pairs({ [";"] = "pane", tab = "tab", ["shift+tab"] = "session" }) do
-  local name = "last_" .. kind
-  rex.action{
-    name = name,
-    title = "Return to Last " .. kind:gsub("^.", string.upper),
-    run = function(ctx) last(ctx, kind) end,
-  }
-  prefix(key, name)
-end
+    local previous = assert(rex.call("focus_history.reverse", {
+      session_id = ctx.session_id,
+      not_window_id = pane.window.window_id,
+    }))
+    if previous.reversed then show_tab(pane.view, previous.window_id) end
+  end,
+}
+prefix("tab", "last_tab")
 
 -- <, >, { and } swap positions within one layer, including wraparound.
 rex.action{
@@ -300,15 +293,7 @@ prefix("ctrl+k", "clear_and_redraw")
 rex.bind("shift+cmd+k", "com.superlogical.terminal.clear")
 
 -- Ghostty's Cmd+/ sends <leader>/ to Vim. Move Rex's sidebar toggle to Cmd+Shift+/.
-rex.action{
-  name = "vim_comment_toggle",
-  title = "Vim: Toggle Comment",
-  run = function()
-    rex.client.queue("pane.send_key", { key = "space" })
-    rex.client.queue("pane.send_key", { key = "/" })
-  end,
-}
-rex.bind("cmd+/", "vim_comment_toggle")
+rex.bind("cmd+/", "com.superlogical.terminal.write", { data = " /" })
 rex.bind("cmd+shift+/", "client.sidebar.toggle")
 
 -- Hand direct navigation to editors, fuzzy finders and nested terminals.
@@ -320,6 +305,7 @@ local passthrough = {
 rex.action{
   name = "vim_navigate",
   title = "Navigate Vim or Pane",
+  repeats = true,
   args = { direction = "string", key = "string" },
   run = function(ctx, args)
     local p = rex.block.call("com.superlogical.terminal", "process", {})
@@ -330,9 +316,9 @@ rex.action{
     if name and (passthrough[name] or passthrough[name:gsub("^g?%.?", "")]) then
       rex.client.queue("pane.send_key", { key = args.key })
     elseif args.direction == "last" then
-      last(ctx, "pane")
+      last_pane(ctx)
     else
-      rex.client.queue("pane.focus", { direction = args.direction, wrap = true })
+      rex.client.queue("pane.focus", { direction = args.direction })
     end
   end,
 }

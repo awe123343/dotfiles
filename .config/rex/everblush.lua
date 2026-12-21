@@ -64,7 +64,7 @@ return function(ctx, pane)
       id = "session.switch", icon = "server", title = pane.view.label,
       detail = ctx.server or "Session", subtitle = metrics(ctx, pane.block),
     },
-    { id = "pane.go_to", icon = "window", title = tab, detail = detail },
+    { id = "pane.go_to", icon = "document", title = tab, detail = detail },
   }
   if fg then
     table.insert(items, { id = "pane.view_activity", icon = "terminal", title = fg.name, detail = "Activity" })
@@ -73,7 +73,7 @@ return function(ctx, pane)
     table.insert(items, { id = "pane.go_to_directory", icon = "folder", title = cwd, detail = "Directory" })
   end
   local picker = { title = os.date("Everblush   ·   %Y-%m-%d %H:%M"), items = items }
-  if ctx.origin == "api" or ctx.origin == "cli" then return picker end
+  if ctx.origin == "api" then return picker end
   local choice = rex.ui.pick(picker)
   if choice then rex.client.queue(choice) end
 end
