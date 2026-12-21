@@ -45,10 +45,10 @@ For `+` on a US keyboard, press Shift and the equals key together.
 | --- | --- |
 | `?` or `/`, `:`, `C` | Show key hints, open the command palette, open Settings |
 | `i`, `O`, `B`, `d` | Show Everblush pane info, see activity, toggle toolbar layout, hide Rex |
-| `c`, `,`, `1`–`9`, `'`, `.` | New tab in the default directory, rename, select, go to or move by number |
+| `c`, `,`, `1`–`9`, `'`, `.` | New tab (same as Cmd+T), rename, select, go to or move by number |
 | `Tab`, `Ctrl+H` or Backspace, `Ctrl+L` | Last tab, previous tab, next tab |
 | `Ctrl+Shift+H` / `Ctrl+Shift+L` or `Alt+H` / `Alt+L` | Move the tab left / right |
-| `Ctrl+C`, `$`, `(` / `)`, `Shift+Tab` | New session, rename, previous / next, last session on this server |
+| `Ctrl+C`, `$`, `(` / `)` | New session, rename, previous / next session |
 | `s` or `Ctrl+F`, `w` or `f` or `q` | Switch session, search across tabs and panes |
 | `-` or `"`, `_` or `%` or `v` | Split down, split right, keeping the current directory |
 | `h j k l` or arrows, `o`, `;` | Focus by direction, cycle, return to the previous pane |
